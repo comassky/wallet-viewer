@@ -16,7 +16,7 @@
 
         <quarkus.platform.version>4.0.1</quarkus.platform.version>
 
-        <quinoa.version>4.0.0</quinoa.version>
+        <quinoa.version>4.0.1</quinoa.version>
         <bitcoinj.version>0.17.1</bitcoinj.version>
 
         <maven.compiler.parameters>true</maven.compiler.parameters>
