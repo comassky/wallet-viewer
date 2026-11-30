@@ -6,12 +6,14 @@ import com.comassky.wallet.model.TransactionDetailsDto;
 import com.comassky.wallet.service.TransactionDetailsService;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import io.smallrye.mutiny.Uni;
 import io.vertx.core.json.JsonObject;
 import org.junit.jupiter.api.Test;
 
 import static com.comassky.wallet.support.TestFields.setField;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertSame;
 
 class WalletResourceTest {
@@ -32,8 +34,11 @@ class WalletResourceTest {
 
     @Test
     void unknownMetadataIsSerializedAsExplicitNullEvenWhenMapperOmitsNulls() throws Exception {
-        ObjectMapper mapper = new ObjectMapper();
-        mapper.setSerializationInclusion(JsonInclude.Include.NON_NULL);
+        ObjectMapper mapper = JsonMapper.builder()
+                .changeDefaultPropertyInclusion(inclusion -> inclusion.withValueInclusion(JsonInclude.Include.NON_NULL))
+                .build();
+        record UnannotatedMetadata(String value) {}
+        assertFalse(mapper.readTree(mapper.writeValueAsString(new UnannotatedMetadata(null))).has("value"));
         var tree = mapper.readTree(mapper.writeValueAsString(
                 new ElectrumServerDto("host", 50002, true, false, null, null, null)));
         assertEquals(7, tree.size());
