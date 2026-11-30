@@ -5,7 +5,7 @@ import com.comassky.wallet.model.ElectrumServerDto;
 import com.comassky.wallet.model.TransactionDetailsDto;
 import com.comassky.wallet.service.TransactionDetailsService;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import io.smallrye.mutiny.Uni;
 import io.vertx.core.json.JsonObject;
 import org.junit.jupiter.api.Test;
