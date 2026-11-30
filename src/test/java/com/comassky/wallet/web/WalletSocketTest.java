@@ -2,7 +2,7 @@ package com.comassky.wallet.web;
 
 import com.comassky.wallet.model.WalletState;
 import com.comassky.wallet.model.WalletStatus;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import io.quarkus.websockets.next.WebSocketConnection;
 import io.smallrye.mutiny.Uni;
 import io.smallrye.mutiny.subscription.UniEmitter;
