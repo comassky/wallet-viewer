@@ -6,7 +6,7 @@
 #
 # The runner is built on the UBI9 (glibc 2.34) Mandrel builder; this Debian 13 distroless
 # base provides a newer, compatible glibc plus CA certificates for Electrum/mempool TLS.
-FROM gcr.io/distroless/base-debian13:nonroot@sha256:7088bf1cdc94a65af4e0d5ad94518ed489a372dec1ece38ff4411c6c15fb5864
+FROM gcr.io/distroless/base-debian13:nonroot@sha256:b829eafe301110cc1d4e506c54a34d3bec972934911e26c10cbd2900f85ab252
 WORKDIR /app
 COPY --chown=65532:65532 target/*-runner /app/application
 
